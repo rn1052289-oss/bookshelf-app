@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Book;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -30,7 +31,7 @@ class BookIsbnSearchTest extends TestCase
             ], 200),
         ]);
 
-        $response = $this->get('/books/isbn/9784000000000');
+        $response = $this->actingAs(User::factory()->create())->get('/books/isbn/9784000000000');
 
         $response->assertStatus(200);
         $response->assertJson([
@@ -54,7 +55,7 @@ class BookIsbnSearchTest extends TestCase
             ], 200),
         ]);
 
-        $response = $this->get('/books/isbn/9784000000000');
+        $response = $this->actingAs(User::factory()->create())->get('/books/isbn/9784000000000');
 
         $response->assertStatus(200);
         $response->assertJson([
@@ -80,7 +81,7 @@ class BookIsbnSearchTest extends TestCase
             ], 200),
         ]);
 
-        $response = $this->get('/books/isbn/9784000000000');
+        $response = $this->actingAs(User::factory()->create())->get('/books/isbn/9784000000000');
 
         $response->assertStatus(200);
         $response->assertJson(['published_date' => null]);
@@ -100,7 +101,7 @@ class BookIsbnSearchTest extends TestCase
             ], 200),
         ]);
 
-        $response = $this->get('/books/isbn/9784000000000');
+        $response = $this->actingAs(User::factory()->create())->get('/books/isbn/9784000000000');
 
         $response->assertStatus(200);
         $response->assertJson(['published_date' => null]);
@@ -108,7 +109,7 @@ class BookIsbnSearchTest extends TestCase
 
     public function test_invalid_isbn_returns_validation_error()
     {
-        $response = $this->get('/books/isbn/123');
+        $response = $this->actingAs(User::factory()->create())->get('/books/isbn/123');
 
         $response->assertStatus(422);
         $response->assertJson(['error' => 'ISBNは13桁の数字で入力してください。']);
@@ -120,7 +121,7 @@ class BookIsbnSearchTest extends TestCase
             '*' => Http::response([], 500),
         ]);
 
-        $response = $this->get('/books/isbn/9784000000000');
+        $response = $this->actingAs(User::factory()->create())->get('/books/isbn/9784000000000');
 
         $response->assertStatus(500);
         $response->assertJson(['error' => 'API 通信エラーが発生しました。']);
@@ -130,9 +131,39 @@ class BookIsbnSearchTest extends TestCase
     {
         Http::fake(['*' => Http::response(['items' => []], 200)]);
 
-        $response = $this->get('/books/isbn/9784000000000');
+        $response = $this->actingAs(User::factory()->create())->get('/books/isbn/9784000000000');
 
         $response->assertStatus(404);
         $response->assertJson(['error' => '書籍情報が見つかりませんでした。']);
+    }
+
+    public function test_guest_cannot_search_book_by_isbn()
+    {
+        Http::fake();
+
+        $response = $this->get('/books/isbn/9784000000000');
+
+        $response->assertRedirect(route('login'));
+        Http::assertNothingSent();
+    }
+
+    public function test_found_book_is_cached_and_api_is_called_once()
+    {
+        Http::fake([
+            '*' => Http::response([
+                'items' => [
+                    ['volumeInfo' => ['title' => 'キャッシュ確認']],
+                ],
+            ], 200),
+        ]);
+
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get('/books/isbn/9784000000001')->assertOk();
+        $this->actingAs($user)->get('/books/isbn/9784000000001')
+            ->assertOk()
+            ->assertJson(['title' => 'キャッシュ確認']);
+
+        Http::assertSentCount(1);
     }
 }

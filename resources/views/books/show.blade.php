@@ -1,8 +1,8 @@
-<x-app-layout>
+<x-app-layout title="書籍詳細">
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ $book->title }}
-        </h2>
+        <p class="font-semibold text-xl text-gray-800 leading-tight">
+            書籍詳細
+        </p>
     </x-slot>
 
     <div class="py-12">
@@ -17,9 +17,9 @@
                     <div class="flex flex-col md:flex-row gap-6">
                         <div class="md:w-1/3">
                             @if($book->image_url)
-                                <img src="{{ $book->image_url }}" alt="{{ $book->title }}" class="w-full rounded shadow">
+                                <img src="{{ $book->image_url }}" alt="{{ $book->title }}の表紙" class="w-full max-w-[180px] md:max-w-none mx-auto rounded shadow">
                             @else
-                                <div class="w-full h-64 bg-gray-200 flex items-center justify-center rounded">
+                                <div class="w-full max-w-[180px] md:max-w-none mx-auto h-40 md:h-64 bg-gray-200 flex items-center justify-center rounded">
                                     <span class="text-gray-500">画像なし</span>
                                 </div>
                             @endif
@@ -76,7 +76,7 @@
 
                             <div class="flex gap-2 mt-4">
                                 @can('update', $book)
-                                    <a href="{{ route('books.edit', $book) }}" class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded">
+                                    <a href="{{ route('books.edit', $book) }}" class="bg-amber-700 hover:bg-amber-800 text-white font-bold py-2 px-4 rounded">
                                         編集
                                     </a>
                                 @endcan
@@ -127,7 +127,7 @@
                                         @enderror
                                     </div>
                                     <div class="flex justify-end">
-                                        <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                                        <button type="submit" class="bg-blue-600 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded">
                                             投稿する
                                         </button>
                                     </div>
@@ -147,7 +147,7 @@
                                         <div class="flex items-center justify-between mb-2">
                                             <div>
                                                 <span class="font-semibold">{{ $review->user->name }}</span>
-                                                <span class="text-yellow-500 ml-2">
+                                                <span class="text-amber-700 ml-2">
                                                     {{ str_repeat('★', $review->rating) }}{{ str_repeat('☆', 5 - $review->rating) }}
                                                 </span>
                                             </div>

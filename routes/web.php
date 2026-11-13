@@ -90,7 +90,9 @@ Route::middleware('auth')->group(function () {
 Route::resource('genres', GenreController::class)
     ->middleware('auth');
 
+// 書籍の登録・編集画面からだけ使う。外部APIの利用枠を守るため、ログイン必須にして回数も制限する
 Route::get('/books/isbn/{isbn}', [BookController::class, 'searchByIsbn'])
+    ->middleware(['auth', 'throttle:30,1'])
     ->name('books.isbn');
 
 Route::get('/books/{book}', [BookController::class, 'show'])

@@ -1,4 +1,4 @@
-<x-guest-layout>
+<x-guest-layout title="会員登録">
     <form method="POST" action="{{ route('register') }}" novalidate>
         @csrf
 

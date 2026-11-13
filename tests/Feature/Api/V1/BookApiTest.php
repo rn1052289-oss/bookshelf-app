@@ -89,7 +89,7 @@ class BookApiTest extends TestCase
             'author' => '宮沢賢治',
         ]);
 
-        $response = $this->getJson('/api/v1/books?keyword=夏目漱石');
+        $response = $this->getJson('/api/v1/books?'.http_build_query(['keyword' => '夏目漱石']));
 
         $response->assertStatus(200);
         $response->assertJsonCount(2, 'data');

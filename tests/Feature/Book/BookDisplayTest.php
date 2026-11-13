@@ -80,7 +80,7 @@ class BookDisplayTest extends TestCase
             'author' => '鈴木花子',
         ]);
 
-        $response = $this->get('/books?keyword=山田');
+        $response = $this->get('/books?'.http_build_query(['keyword' => '山田']));
 
         $response->assertStatus(200);
         $response->assertViewHas('books', function ($books) use ($matchedBook, $unmatchedBook) {

@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout title="読書レポート">
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             {{ __('マイ読書レポート') }}
@@ -21,7 +21,7 @@
                             <div class="text-sm text-gray-600">読了冊数</div>
                         </div>
                         <div class="border rounded-lg p-6 text-center">
-                            <div class="text-4xl font-bold text-yellow-500 mb-2">
+                            <div class="text-4xl font-bold text-amber-700 mb-2">
                                 @if ($stats['summary']['average_rating'] > 0)
                                     {{ number_format($stats['summary']['average_rating'], 1) }}
                                 @else
@@ -48,7 +48,7 @@
                                 @endphp
                                 <div class="flex items-center">
                                     <div class="w-16 text-sm text-gray-700">
-                                        <span class="text-yellow-500">{{ str_repeat('★', $rating) }}</span>
+                                        <span class="text-amber-700">{{ str_repeat('★', $rating) }}</span>
                                     </div>
                                     <div class="flex-1 mx-3">
                                         <div class="bg-gray-200 rounded-full h-5 overflow-hidden">
@@ -71,8 +71,8 @@
                                 @foreach ($stats['top_rated_books'] as $index => $book)
                                     @php
                                         $rankColors = [
-                                            0 => 'bg-yellow-400 text-white',
-                                            1 => 'bg-gray-400 text-white',
+                                            0 => 'bg-amber-400 text-gray-900',
+                                            1 => 'bg-gray-500 text-white',
                                             2 => 'bg-amber-600 text-white',
                                         ];
                                         $rankColor = $rankColors[$index] ?? 'bg-gray-200 text-gray-600';
@@ -85,7 +85,7 @@
                                             <div class="font-medium text-gray-900 truncate">{{ $book['title'] }}</div>
                                             <div class="text-sm text-gray-500">{{ $book['author'] }}</div>
                                         </div>
-                                        <div class="flex-shrink-0 ml-3 text-yellow-500 text-sm">
+                                        <div class="flex-shrink-0 ml-3 text-amber-700 text-sm">
                                             {{ str_repeat('★', $book['rating']) }}{{ str_repeat('☆', 5 - $book['rating']) }}
                                         </div>
                                     </a>
@@ -108,8 +108,8 @@
                             @foreach ($stats['genre_ratings'] as $index => $genre)
                                 @php
                                     $rankColors = [
-                                        0 => 'bg-yellow-400 text-white',
-                                        1 => 'bg-gray-400 text-white',
+                                        0 => 'bg-amber-400 text-gray-900',
+                                        1 => 'bg-gray-500 text-white',
                                         2 => 'bg-amber-600 text-white',
                                     ];
                                     $rankColor = $rankColors[$index] ?? 'bg-gray-200 text-gray-600';
@@ -123,7 +123,7 @@
                                         <div class="text-sm text-gray-500">{{ $genre['count'] }}件のレビュー</div>
                                     </div>
                                     <div class="flex-shrink-0 ml-3 text-right">
-                                        <div class="text-lg font-bold text-yellow-500">{{ number_format($genre['average_rating'], 1) }}</div>
+                                        <div class="text-lg font-bold text-amber-700">{{ number_format($genre['average_rating'], 1) }}</div>
                                         <div class="text-xs text-gray-400">平均評価</div>
                                     </div>
                                 </a>

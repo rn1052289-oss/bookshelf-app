@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout title="読書計画">
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             読書計画
@@ -19,7 +19,7 @@
                         @endforeach
                     </select>
                 </form>
-                <a href="{{ route('reading-plans.create') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                <a href="{{ route('reading-plans.create') }}" class="bg-blue-600 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded">
                     新規計画作成
                 </a>
             </div>
