@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout title="レビューの編集">
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             {{ __('レビューの編集') }}
@@ -23,7 +23,7 @@
                                 @for($i = 1; $i <= 5; $i++)
                                     <label class="cursor-pointer">
                                         <input type="radio" name="rating" value="{{ $i }}" class="sr-only peer" {{ old('rating', $review->rating) == $i ? 'checked' : '' }} required>
-                                        <span class="text-2xl peer-checked:text-yellow-400 text-gray-300 hover:text-yellow-400">★</span>
+                                        <span class="text-2xl peer-checked:text-amber-600 text-gray-400 hover:text-amber-600">★</span>
                                     </label>
                                 @endfor
                             </div>
@@ -42,7 +42,7 @@
 
                         <div class="flex items-center justify-end">
                             <a href="{{ route('books.show', $review->book) }}" class="text-gray-600 hover:text-gray-900 mr-4">キャンセル</a>
-                            <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                            <button type="submit" class="bg-blue-600 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded">
                                 更新する
                             </button>
                         </div>

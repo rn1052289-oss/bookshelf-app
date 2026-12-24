@@ -1,4 +1,4 @@
-<x-app-layout>
+<x-app-layout title="書籍一覧">
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             {{ __('書籍一覧') }}
@@ -51,14 +51,14 @@
                         </div>
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-4">
-                                <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                                <button type="submit" class="bg-blue-600 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded">
                                     検索
                                 </button>
                                 <a href="{{ route('books.index') }}" class="text-gray-600 hover:text-gray-900">
                                     リセット
                                 </a>
                             </div>
-                            <a href="{{ route('books.create') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                            <a href="{{ route('books.create') }}" class="bg-blue-600 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded">
                                 書籍を登録
                             </a>
                         </div>
@@ -81,7 +81,7 @@
                             @foreach($books as $book)
                                 <a href="{{ route('books.show', $book) }}" class="block border rounded-lg p-4 shadow hover:shadow-lg transition cursor-pointer">
                                     @if($book->image_url)
-                                        <img src="{{ $book->image_url }}" alt="{{ $book->title }}" class="w-full h-48 object-cover mb-4 rounded">
+                                        <img src="{{ $book->image_url }}" alt="" class="w-full h-48 object-cover mb-4 rounded">
                                     @else
                                         <div class="w-full h-48 bg-gray-200 flex items-center justify-center mb-4 rounded">
                                             <span class="text-gray-500">画像なし</span>
@@ -98,7 +98,7 @@
                                     </div>
                                     @if($book->reviews_avg_rating)
                                         <div class="flex items-center">
-                                            <span class="text-yellow-500">
+                                            <span class="text-amber-700">
                                                 @for($i = 1; $i <= 5; $i++)
                                                     @if($i <= round($book->reviews_avg_rating))
                                                         ★
